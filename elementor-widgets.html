@@ -1,0 +1,677 @@
+<!-- Elementor Widget Collection for CoochieMatters -->
+
+<!-- Hero Section Widget -->
+<div class="cm-hero-widget">
+    <style>
+        .cm-hero-widget {
+            background: linear-gradient(135deg, #fff8fb, #ffebf5, #ffffff);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cm-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cm-hero-text h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            color: #e6007e;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .cm-hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(51, 51, 51, 0.8);
+        }
+        
+        .cm-cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cm-btn-primary {
+            background: linear-gradient(45deg, #e6007e, #ff1493);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cm-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 0, 126, 0.4);
+        }
+        
+        .cm-hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .cm-floating-hearts {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 30px;
+            height: 30px;
+            background: #ff1493;
+            transform: rotate(45deg);
+            animation: cm-float 3s ease-in-out infinite;
+        }
+        
+        .cm-floating-hearts::before,
+        .cm-floating-hearts::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: #ff1493;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .cm-floating-hearts::before {
+            top: -15px;
+            left: 0;
+        }
+        
+        .cm-floating-hearts::after {
+            top: 0;
+            left: -15px;
+        }
+        
+        @keyframes cm-float {
+            0%, 100% { transform: translateY(0px) rotate(45deg); }
+            50% { transform: translateY(-20px) rotate(45deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .cm-hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .cm-hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cm-cta-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+    
+    <div class="cm-hero-content">
+        <div class="cm-hero-text">
+            <h1>Turn Your Dreams Into Digital Reality</h1>
+            <p>Join thousands of badass women building empires online. Y2K vibes meet modern business strategy. ✨</p>
+            <div class="cm-cta-buttons">
+                <a href="#services" class="cm-btn-primary">
+                    🚀 Start Your Journey
+                </a>
+                <a href="#freebies" class="cm-btn-primary" style="background: white; color: #e6007e; border: 2px solid #e6007e;">
+                    🎁 Get Free Resources
+                </a>
+            </div>
+        </div>
+        <div class="cm-hero-image">
+            <img src="https://pixabay.com/get/g8377a7b739e80fdcf38d5729674495b7392d6c608d3fedec7101acdd0fa83f965b0a68889af7dfd86bfa97eb83b4a40257a4bae83a78364adaf64f9bb6adfac5_1280.jpg" alt="Empowered Woman Entrepreneur" />
+        </div>
+    </div>
+    <div class="cm-floating-hearts"></div>
+</div>
+
+<!-- Services Grid Widget -->
+<div class="cm-services-widget">
+    <style>
+        .cm-services-widget {
+            padding: 4rem 2rem;
+        }
+        
+        .cm-services-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .cm-services-header h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #e6007e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cm-services-header p {
+            color: rgba(51, 51, 51, 0.7);
+            font-size: 1.1rem;
+        }
+        
+        .cm-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cm-service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cm-service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 235, 245, 0.5), transparent);
+            transition: all 0.3s ease;
+        }
+        
+        .cm-service-card:hover::before {
+            left: 100%;
+        }
+        
+        .cm-service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .cm-service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #e6007e, #ff1493);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .cm-service-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .cm-service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e6007e;
+            margin: 1.5rem 0;
+        }
+        
+        .cm-service-btn {
+            background: linear-gradient(45deg, #e6007e, #ff1493);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .cm-service-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 0, 126, 0.3);
+        }
+        
+        .cm-featured {
+            border: 3px solid #e6007e;
+            transform: scale(1.05);
+        }
+        
+        .cm-popular-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #e6007e;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+    
+    <div class="cm-services-header">
+        <h2>Level Up Your Hustle</h2>
+        <p>Choose your path to digital dominance</p>
+    </div>
+    
+    <div class="cm-services-grid">
+        <div class="cm-service-card">
+            <div class="cm-service-icon">👗</div>
+            <h3>Y2K Fashion Drop</h3>
+            <p>Curated fits that scream main character energy. Limited drops, maximum impact.</p>
+            <div class="cm-service-price">Starting at $89</div>
+            <button class="cm-service-btn">Shop Now</button>
+        </div>
+        
+        <div class="cm-service-card cm-featured">
+            <div class="cm-popular-badge">Most Popular</div>
+            <div class="cm-service-icon">💻</div>
+            <h3>Digital Empire Blueprint</h3>
+            <p>Complete online business setup + personal branding photoshoot. Go from zero to CEO.</p>
+            <div class="cm-service-price">$497</div>
+            <button class="cm-service-btn">Get Started</button>
+        </div>
+        
+        <div class="cm-service-card">
+            <div class="cm-service-icon">📸</div>
+            <h3>Brand Photoshoot</h3>
+            <p>Professional content creation for your social media and website. Serve looks, make bank.</p>
+            <div class="cm-service-price">$297</div>
+            <button class="cm-service-btn">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonial Carousel Widget -->
+<div class="cm-testimonials-widget">
+    <style>
+        .cm-testimonials-widget {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+        }
+        
+        .cm-testimonials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .cm-testimonials-header h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #e6007e;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cm-testimonial-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cm-stars {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cm-testimonial-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        .cm-testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .cm-testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .cm-author-info h4 {
+            margin: 0;
+            color: #e6007e;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .cm-author-info span {
+            color: rgba(51, 51, 51, 0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+    
+    <div class="cm-testimonials-header">
+        <h2>What Our Baddies Say</h2>
+        <p>Real results from real queens</p>
+    </div>
+    
+    <div class="cm-testimonial-card">
+        <div class="cm-stars">★★★★★</div>
+        <p class="cm-testimonial-text">"CoochieMatters changed my life! Went from broke college student to making $10K/month in 6 months. The Y2K aesthetic hits different and the business strategies actually work!"</p>
+        <div class="cm-testimonial-author">
+            <img src="https://pixabay.com/get/g4aa26c87259eba376ccb8a8cb8466cf7939142c4ce58ddb6b14d968173144db37dda8806495c99fdbec8f00907deeaa4accbaa50a5e4a3343ca0eb3131f4b35f_1280.jpg" alt="Sarah M." />
+            <div class="cm-author-info">
+                <h4>Sarah M.</h4>
+                <span>Digital Marketing Queen</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Email Capture Widget -->
+<div class="cm-email-capture-widget">
+    <style>
+        .cm-email-capture-widget {
+            background: linear-gradient(135deg, #e6007e, #ff1493);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(230, 0, 126, 0.3);
+            margin: 2rem 0;
+        }
+        
+        .cm-email-capture-widget h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cm-email-capture-widget p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cm-email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .cm-email-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+        }
+        
+        .cm-email-form button {
+            background: white;
+            color: #e6007e;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .cm-email-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .cm-email-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+    
+    <h3>Join 10K+ Women Building Their Empires</h3>
+    <p>Get exclusive tips, freebies, and first access to new drops</p>
+    <form class="cm-email-form">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit">✉️ Join the Movement</button>
+    </form>
+</div>
+
+<!-- Stats Counter Widget -->
+<div class="cm-stats-widget">
+    <style>
+        .cm-stats-widget {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .cm-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .cm-stat-item h3 {
+            font-size: 3rem;
+            color: #e6007e;
+            margin-bottom: 0.5rem;
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .cm-stat-item p {
+            color: rgba(51, 51, 51, 0.7);
+            font-weight: 600;
+        }
+    </style>
+    
+    <div class="cm-stats-grid">
+        <div class="cm-stat-item">
+            <h3>10K+</h3>
+            <p>Women Empowered</p>
+        </div>
+        <div class="cm-stat-item">
+            <h3>$2M+</h3>
+            <p>Revenue Generated</p>
+        </div>
+        <div class="cm-stat-item">
+            <h3>98%</h3>
+            <p>Success Rate</p>
+        </div>
+        <div class="cm-stat-item">
+            <h3>24/7</h3>
+            <p>Support Available</p>
+        </div>
+    </div>
+</div>
+
+<!-- Social Proof Widget -->
+<div class="cm-social-proof-widget">
+    <style>
+        .cm-social-proof-widget {
+            background: rgba(255, 235, 245, 0.5);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        .cm-social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cm-social-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #e6007e, #ff1493);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .cm-social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(230, 0, 126, 0.3);
+        }
+        
+        .cm-follow-text {
+            color: #e6007e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cm-handle {
+            color: rgba(51, 51, 51, 0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+    
+    <div class="cm-social-icons">
+        <a href="#" class="cm-social-icon">📸</a>
+        <a href="#" class="cm-social-icon">🎵</a>
+        <a href="#" class="cm-social-icon">📺</a>
+        <a href="#" class="cm-social-icon">📌</a>
+    </div>
+    <p class="cm-follow-text">Follow Our Journey</p>
+    <p class="cm-handle">@coochiematters</p>
+</div>
+
+<!-- Call-to-Action Button Widget -->
+<div class="cm-cta-widget">
+    <style>
+        .cm-cta-widget {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .cm-cta-button {
+            background: linear-gradient(45deg, #e6007e, #ff1493);
+            color: white;
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(230, 0, 126, 0.3);
+        }
+        
+        .cm-cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(230, 0, 126, 0.4);
+        }
+        
+        .cm-cta-pulse {
+            animation: cm-pulse 2s infinite;
+        }
+        
+        @keyframes cm-pulse {
+            0% { box-shadow: 0 10px 30px rgba(230, 0, 126, 0.3); }
+            50% { box-shadow: 0 15px 40px rgba(230, 0, 126, 0.6); }
+            100% { box-shadow: 0 10px 30px rgba(230, 0, 126, 0.3); }
+        }
+    </style>
+    
+    <a href="#services" class="cm-cta-button cm-cta-pulse">
+        🚀 Start Your Empire Today
+    </a>
+</div>
+
+<script>
+// Add interactivity to widgets
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate stats on scroll
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumbers = entry.target.querySelectorAll('.cm-stat-item h3');
+                statNumbers.forEach(stat => {
+                    animateNumber(stat);
+                });
+            }
+        });
+    }, observerOptions);
+    
+    const statsWidget = document.querySelector('.cm-stats-widget');
+    if (statsWidget) {
+        statsObserver.observe(statsWidget);
+    }
+    
+    // Email form submission
+    const emailForms = document.querySelectorAll('.cm-email-form');
+    emailForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const button = this.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.textContent = '✨ Welcome Baddie!';
+            button.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'white';
+                this.reset();
+            }, 3000);
+        });
+    });
+});
+
+function animateNumber(element) {
+    const target = parseInt(element.textContent.replace(/[^\d]/g, ''));
+    const increment = target / 50;
+    let current = 0;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            current = target;
+            clearInterval(timer);
+        }
+        
+        const suffix = element.textContent.includes('K') ? 'K+' : 
+                      element.textContent.includes('M') ? 'M+' : 
+                      element.textContent.includes('%') ? '%' : '+';
+        
+        element.textContent = Math.floor(current) + suffix;
+    }, 50);
+}
+</script>
