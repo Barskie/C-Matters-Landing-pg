@@ -1,0 +1,8 @@
+{
+  "schema": "./shared/schema.ts",
+  "out": "./drizzle",
+  "dialect": "postgresql",
+  "dbCredentials": {
+    "url": "postgresql://neondb_owner:npg_9EcsUryh4QgK@ep-crimson-forest-a6t48bvr.us-west-2.aws.neon.tech/neondb?sslmode=require"
+  }
+}
