@@ -38,7 +38,8 @@ body {
 
 /* Typography */
 h1, h2, h3 {
-    font-family: 'Pacifico', cursive;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
     margin-bottom: 1rem;
 }
 
@@ -78,7 +79,8 @@ h1, h2, h3 {
 }
 
 .nav-logo h2 {
-    font-family: 'Pacifico', cursive;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
     color: hsl(var(--primary-pink));
     margin: 0;
 }
