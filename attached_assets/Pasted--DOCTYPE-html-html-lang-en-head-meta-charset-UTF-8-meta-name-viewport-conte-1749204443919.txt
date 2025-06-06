@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoochieMatters Funnel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe0f0, #ffebf5, #fff8fb);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e6007e;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            font-family: 'Pacifico', cursive;
+        }
+
+        nav a:hover {
+            color: #ff1493;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #home { background: transparent; }
+        #about { background: transparent; }
+        #reviews { background: transparent; }
+        #services { background: transparent; }
+        #freebies { background: transparent; }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Pacifico', cursive;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Floating hearts and sparkles */
+        .sparkle {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center center;
+            background-size: contain;
+            pointer-events: none;
+            animation: float 5s linear infinite;
+            z-index: 998;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #e6007e;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: none;
+        }
+
+        #backToTop:hover {
+            background-color: #ff1493;
+        }
+
+        /* Sticky Shop Now Button (Mobile) */
+        @media (max-width: 768px) {
+            #shopNow {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background-color: #ff1493;
+                color: #fff;
+                text-align: center;
+                padding: 15px;
+                font-size: 1.2rem;
+                font-weight: bold;
+                cursor: pointer;
+                z-index: 1000;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#freebies">Freebies</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Welcome to CoochieMatters</h1>
+        <p>Feminine Empowerment, Sexy E-Girl Vibes, & Digital Magic. ✨</p>
+    </section>
+
+    <section id="about">
+        <h1>About Us</h1>
+        <p>CoochieMatters is your vibe-first destination for Y2K fashion, affirmations, & bold expression.</p>
+    </section>
+
+    <section id="reviews">
+        <h1>Customer Reviews</h1>
+        <p>Our baddies love us. Read what they say about our fits & energy! 💅</p>
+    </section>
+
+    <section id="services">
+        <h1>Our Services</h1>
+        <p>Shop Y2K fits, book brand shoots, grab digital downloads, & more!</p>
+    </section>
+
+    <section id="freebies">
+        <h1>Freebies</h1>
+        <p>Grab your free affirmations, wallpapers, & digital goodies. 🎁</p>
+    </section>
+
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">⬆️ Top</button>
+
+    <div id="shopNow" onclick="window.location.href='#services';">
+        🛍️ Shop Now
+    </div>
+
+    <script>
+        // Section fade-ins on scroll
+        const sections = document.querySelectorAll('section');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Floating hearts and sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 5000);
+        }
+
+        setInterval(createSparkle, 500);
+
+        // Show/Hide Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
